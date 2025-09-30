@@ -1,0 +1,36 @@
+<section class="card">
+  <h2>Search Music</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <form action="/search" method="POST" class="grid">
+    <div>
+      <label for="query">Artist / Song / Album</label>
+      <input id="query" name="query" type="text" placeholder="e.g., Olivia Rodrigo" required />
+    </div>
+    <div>
+      <label for="entity">Category</label>
+      <select id="entity" name="entity">
+        <option value="musicTrack">Tracks</option>
+        <option value="album">Albums</option>
+        <option value="musicArtist">Artists</option>
+        <option value="musicVideo">Music Videos</option>
+      </select>
+    </div>
+    <div class="actions">
+      <button type="submit">Search</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Bonus: Embed a Spotify URL</h2>
+  <p>Paste a Spotify track/album/playlist URL to render a player (no login required).</p>
+  <form action="/embed" method="POST" class="grid">
+    <div>
+      <label for="spotifyUrl">Spotify URL</label>
+      <input id="spotifyUrl" name="spotifyUrl" type="url" placeholder="https://open.spotify.com/track/..." />
+    </div>
+    <div class="actions">
+      <button type="submit">Embed</button>
+    </div>
+  </form>
+</section>

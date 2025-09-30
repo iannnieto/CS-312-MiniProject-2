@@ -1,0 +1,58 @@
+<section class="card">
+  <h2>Results for “<%= query %>” (<%= entity %>)</h2>
+
+  <form action="/search" method="POST" class="filter-bar">
+    <input type="hidden" name="query" value="<%= query %>" />
+    <input type="hidden" name="entity" value="<%= entity %>" />
+    <label for="genreFilter">Filter by Genre:</label>
+    <select id="genreFilter" name="genreFilter" onchange="this.form.submit()">
+      <% genres.forEach(g => { %>
+        <option value="<%= g %>" <%= g === (activeGenre || 'All') ? 'selected' : '' %>><%= g %></option>
+      <% }) %>
+    </select>
+    <noscript><button type="submit">Apply</button></noscript>
+  </form>
+
+  <% if (!results || results.length === 0) { %>
+    <p class="muted">No results found. Try a different search term.</p>
+  <% } else { %>
+    <div class="grid cards">
+      <% results.forEach(item => { %>
+        <article class="card item">
+          <img src="<%= item.artworkUrl100 || item.artworkUrl60 %>" alt="artwork" />
+          <h3><%= item.trackName || item.collectionName || item.artistName %></h3>
+          <p class="muted">
+            <%= item.artistName %>
+            <% if (item.collectionName) { %> · <em><%= item.collectionName %></em><% } %>
+          </p>
+
+          <% if (item.previewUrl) { %>
+            <audio controls src="<%= item.previewUrl %>"></audio>
+          <% } %>
+
+          <div class="row">
+            <% if (typeof item.trackPrice === 'number' || typeof item.collectionPrice === 'number') { %>
+              <span class="price">
+                $<%= Number((item.trackPrice ?? item.collectionPrice)).toFixed(2) %>
+              </span>
+            <% } %>
+            <% if (item.primaryGenreName) { %>
+              <span class="tag"><%= item.primaryGenreName %></span>
+            <% } %>
+          </div>
+
+          <div class="links">
+            <% if (item.trackViewUrl || item.collectionViewUrl) { %>
+              <a href="<%= item.trackViewUrl || item.collectionViewUrl %>" target="_blank" rel="noopener">View on Apple</a>
+            <% } %>
+            <a
+              href="https://open.spotify.com/search/<%= encodeURIComponent((item.trackName || item.collectionName || '') + ' ' + (item.artistName || '')) %>"
+              target="_blank" rel="noopener">
+              Open on Spotify (search)
+            </a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>

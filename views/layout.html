@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title><%= typeof title !== 'undefined' ? title : 'SpotLite' %></title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>SpotLite 🎵</h1>
+    <p class="muted">Search music (no auth) with iTunes API, and embed Spotify links.</p>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <%- body %>
+  </main>
+
+  <footer class="container">
+    <small>CS-312 Mini Project · Node + Express + EJS + Axios</small>
+  </footer>
+</body>
+</html>

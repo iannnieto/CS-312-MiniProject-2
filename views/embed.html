@@ -1,0 +1,12 @@
+<section class="card">
+  <h2>Spotify Embed</h2>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <% if (oembed) { %>
+    <div class="embed">
+      <!-- oEmbed returns HTML for an iframe embed -->
+      <%- oembed.html %>
+      <p class="muted"><%= oembed.title %></p>
+    </div>
+  <% } %>
+  <p><a href="/">Back</a></p>
+</section>
