@@ -1,6 +1,8 @@
+<!-- search results page -->
 <section class="card">
-  <h2>Results for “<%= query %>” (<%= entity %>)</h2>
+  <h2>Results for "<%= query %>" (<%= entity %>)</h2>
 
+  <!-- genre filter form -->
   <form action="/search" method="POST" class="filter-bar">
     <input type="hidden" name="query" value="<%= query %>" />
     <input type="hidden" name="entity" value="<%= entity %>" />
@@ -15,9 +17,9 @@
 
   <% if (!results || results.length === 0) { %>
     <p class="muted">No results found. Try a different search term.</p>
-  <% } else { %>
+  <% } else { %> <!-- show results grid -->
     <div class="grid cards">
-      <% results.forEach(item => { %>
+      <% results.forEach(item => { %> <!-- loop through each result -->
         <article class="card item">
           <img src="<%= item.artworkUrl100 || item.artworkUrl60 %>" alt="artwork" />
           <h3><%= item.trackName || item.collectionName || item.artistName %></h3>
@@ -26,7 +28,7 @@
             <% if (item.collectionName) { %> · <em><%= item.collectionName %></em><% } %>
           </p>
 
-          <% if (item.previewUrl) { %>
+          <% if (item.previewUrl) { %> <!-- show audio preview if available -->
             <audio controls src="<%= item.previewUrl %>"></audio>
           <% } %>
 

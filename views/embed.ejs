@@ -1,10 +1,10 @@
+<!-- spotify embed result page -->
 <section class="card">
   <h2>Spotify Embed</h2>
   <% if (error) { %><p class="error"><%= error %></p><% } %>
-  <% if (oembed) { %>
+  <% if (oembed) { %> <!-- show embed if we got one -->
     <div class="embed">
-      <!-- oEmbed returns HTML for an iframe embed -->
-      <%- oembed.html %>
+      <%- oembed.html %> <!-- spotify player iframe -->
       <p class="muted"><%= oembed.title %></p>
     </div>
   <% } %>
